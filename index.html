@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Red Tomato Resto Farm – Authentic Italian Flavors in the Heart of Roxas, Oriental Mindoro. Farm-to-table modern Italian restaurant.">
+<meta name="keywords" content="Italian restaurant Roxas, farm to table Oriental Mindoro, Red Tomato Resto Farm, pasta pizza Roxas">
+<title>Red Tomato Resto Farm – Authentic Italian in Roxas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="shortcut icon" href="logo-phill.jpg" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #8B1A1A;
+  --red-light: #C0392B;
+  --red-dark: #5C0F0F;
+  --olive: #5B6E3A;
+  --olive-light: #7A8F4E;
+  --cream: #F7F0E6;
+  --cream-dark: #EDE0CC;
+  --gold: #B8962E;
+  --gold-light: #D4AF37;
+  --white: #FDFAF5;
+  --charcoal: #2C2416;
+  --text: #3A2E22;
+  --text-light: #6B5B45;
+  --shadow: 0 4px 30px rgba(44,36,22,0.12);
+  --shadow-lg: 0 12px 60px rgba(44,36,22,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4 {
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1.15;
+}
+
+img { max-width: 100%; display: block; }
+
+a { text-decoration: none; color: inherit; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+/* ── UTILITY ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section-label {
+  display: inline-block;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.1;
+}
+.section-sub {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  max-width: 560px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  margin: 18px 0 28px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  outline: none;
+}
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139,26,26,0.35); }
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.7);
+}
+.btn-outline:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+.btn-gold {
+  background: var(--gold);
+  color: #fff;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,150,46,0.35); }
+
+/* ── FADE-IN ANIMATION ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ══════════════════ NAV ══════════════════ */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 22px 0;
+  transition: all 0.4s ease;
+}
+#navbar.scrolled {
+  background: rgba(28,18,10,0.97);
+  padding: 14px 0;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+.nav-logo .logo-icon {
+  width: 40px; height: 40px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(139,26,26,0.5);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.82);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-reserve {
+  padding: 10px 22px !important;
+  font-size: 0.75rem !important;
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  width: 24px; height: 2px;
+  background: #fff;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+@media(max-width:860px){
+  .nav-links { display: none; flex-direction: column; position: fixed; top: 0; right: 0; width: min(320px, 100vw); height: 100vh; background: #1C120A; padding: 90px 40px 40px; gap: 28px; z-index: 999; transition: transform 0.4s ease; transform: translateX(100%); }
+  .nav-links.open { display: flex; transform: translateX(0); }
+  .nav-links a { font-size: 0.95rem; }
+  .hamburger { display: flex; z-index: 1001; }
+}
+
+/* ══════════════════ HERO ══════════════════ */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(160deg, rgba(92,15,15,0.88) 0%, rgba(28,18,10,0.72) 50%, rgba(91,110,58,0.6) 100%),
+    url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80') center/cover no-repeat;
+}
+.hero-bg::after {
+  content:'';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 60%, rgba(139,26,26,0.25) 0%, transparent 70%);
+}
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  max-width: 780px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(184,150,46,0.18);
+  border: 1px solid rgba(184,150,46,0.4);
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 28px;
+  backdrop-filter: blur(8px);
+}
+.hero-badge::before { content: '🍅'; font-size: 0.9rem; }
+.hero-title {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+.hero-sub {
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 520px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-scroll {
+  position: absolute;
+  bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: scrollBounce 2s infinite;
+}
+.hero-scroll::after {
+  content: '';
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+}
+@keyframes scrollBounce {
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(8px)}
+}
+
+/* ══════════════════ MARQUEE BANNER ══════════════════ */
+.marquee-strip {
+  background: var(--red);
+  color: #fff;
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 24s linear infinite;
+}
+.marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0 32px;
+  color: rgba(255,255,255,0.88);
+}
+.marquee-track span::after {
+  content: '✦';
+  color: var(--gold-light);
+  font-size: 0.6rem;
+}
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ══════════════════ INTRO ══════════════════ */
+#intro {
+  padding: 100px 0;
+  background: var(--white);
+}
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.intro-img-wrap {
+  position: relative;
+}
+.intro-img-main {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: var(--shadow-lg);
+}
+.intro-img-accent {
+  position: absolute;
+  bottom: -30px; right: -30px;
+  width: 200px; height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 6px solid var(--white);
+  box-shadow: var(--shadow);
+}
+.intro-badge-float {
+  position: absolute;
+  top: 30px; left: -20px;
+  background: var(--red);
+  color: #fff;
+  padding: 18px 22px;
+  border-radius: 4px;
+  text-align: center;
+  box-shadow: 0 8px 28px rgba(139,26,26,0.4);
+}
+.intro-badge-float .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1;
+  display: block;
+}
+.intro-badge-float .lbl {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+.intro-text .section-sub { max-width: 100%; }
+.intro-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  margin-top: 40px;
+  padding-top: 36px;
+  border-top: 1px solid var(--cream-dark);
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--red);
+  display: block;
+}
+.stat-lbl { font-size: 0.78rem; color: var(--text-light); letter-spacing: 0.1em; margin-top: 4px; }
+
+@media(max-width:820px){
+  .intro-grid { grid-template-columns: 1fr; gap: 50px; }
+  .intro-img-accent { display: none; }
+  .intro-badge-float { left: 16px; top: 16px; }
+}
+
+/* ══════════════════ WHY CHOOSE US ══════════════════ */
+#why {
+  padding: 100px 0;
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+}
+#why::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=60') center/cover;
+  opacity: 0.07;
+}
+.why-inner { position: relative; z-index: 1; }
+.why-header { text-align: center; margin-bottom: 64px; }
+.why-header .section-title { color: #fff; }
+.why-header .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 28px;
+}
+.why-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 44px 36px;
+  text-align: center;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+.why-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  transform: scaleX(0);
+  transition: transform 0.35s ease;
+}
+.why-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-6px); }
+.why-card:hover::before { transform: scaleX(1); }
+.why-icon {
+  width: 64px; height: 64px;
+  background: rgba(139,26,26,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem;
+  margin: 0 auto 24px;
+  transition: background 0.35s ease;
+}
+.why-card:hover .why-icon { background: rgba(139,26,26,0.4); }
+.why-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.why-card p { font-size: 0.92rem; color: rgba(255,255,255,0.55); line-height: 1.75; font-weight: 300; }
+
+@media(max-width:760px){ .why-grid { grid-template-columns: 1fr; } }
+@media(min-width:761px) and (max-width:960px){ .why-grid { grid-template-columns: 1fr 1fr; } }
+
+/* ══════════════════ FEATURED MENU ══════════════════ */
+#featured {
+  padding: 100px 0;
+  background: var(--cream);
+}
+.featured-header { text-align: center; margin-bottom: 56px; }
+.featured-header .divider { margin: 18px auto 28px; }
+.featured-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.tab-btn {
+  padding: 10px 24px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1.5px solid var(--cream-dark);
+  color: var(--text-light);
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: 'Jost', sans-serif;
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 28px;
+}
+.menu-card {
+  background: var(--white);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.35s ease;
+}
+.menu-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.menu-card-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.menu-card:hover .menu-card-img { transform: scale(1.05); }
+.menu-card-body { padding: 24px; }
+.menu-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.menu-card h3 {
+  font-size: 1.4rem;
+  color: var(--charcoal);
+  margin: 8px 0 10px;
+}
+.menu-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.65; font-weight: 300; }
+.menu-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cream-dark);
+}
+.menu-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--red);
+}
+.menu-price span { font-size: 0.85rem; font-weight: 400; color: var(--text-light); }
+.menu-order {
+  padding: 8px 18px;
+  background: transparent;
+  border: 1.5px solid var(--red);
+  color: var(--red);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 40px;
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  transition: all 0.25s ease;
+}
+.menu-order:hover { background: var(--red); color: #fff; }
+.featured-cta { text-align: center; margin-top: 52px; }
+
+@media(max-width:860px){ .menu-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:560px){ .menu-grid { grid-template-columns: 1fr; } }
+
+/* ══════════════════ FULL MENU ══════════════════ */
+#menu {
+  padding: 100px 0;
+  background: var(--white);
+}
+.menu-section-header { text-align: center; margin-bottom: 64px; }
+.menu-section-header .divider { margin: 18px auto; }
+.menu-category { margin-bottom: 64px; }
+.category-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.cat-icon {
+  width: 48px; height: 48px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.cat-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+.cat-line { flex: 1; height: 1px; background: var(--cream-dark); }
+.menu-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 24px;
+  background: var(--white);
+  border-bottom: 1px solid var(--cream-dark);
+  transition: background 0.2s;
+}
+.menu-item:hover { background: var(--cream); }
+.menu-item-info { flex: 1; }
+.menu-item-info h4 { font-size: 1.05rem; font-weight: 600; color: var(--charcoal); margin-bottom: 5px; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; }
+.menu-item-info p { font-size: 0.83rem; color: var(--text-light); font-weight: 300; line-height: 1.6; }
+.menu-item-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+@media(max-width:700px){
+  .menu-list { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════ ABOUT ══════════════════ */
+#about {
+  padding: 100px 0;
+  background: var(--cream);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-imgs {
+  position: relative;
+  height: 560px;
+}
+.about-img1 {
+  position: absolute;
+  top: 0; left: 0;
+  width: 72%; height: 78%;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: var(--shadow-lg);
+}
+.about-img2 {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 55%; height: 52%;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 6px solid var(--cream);
+  box-shadow: var(--shadow-lg);
+}
+.about-leaf {
+  position: absolute;
+  top: -16px; right: 20px;
+  font-size: 5rem;
+  opacity: 0.15;
+  transform: rotate(-15deg);
+}
+.about-text .section-sub { max-width: 100%; }
+.about-values {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 36px;
+}
+.about-val {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.val-icon {
+  width: 42px; height: 42px;
+  background: rgba(139,26,26,0.1);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.about-val h4 { font-size: 1.05rem; font-weight: 600; color: var(--charcoal); margin-bottom: 5px; }
+.about-val p { font-size: 0.88rem; color: var(--text-light); line-height: 1.65; font-weight: 300; }
+
+@media(max-width:820px){
+  .about-grid { grid-template-columns: 1fr; gap: 50px; }
+  .about-imgs { height: 340px; }
+}
+
+/* ══════════════════ GALLERY ══════════════════ */
+#gallery {
+  padding: 100px 0;
+  background: var(--white);
+}
+.gallery-header { text-align: center; margin-bottom: 56px; }
+.gallery-header .divider { margin: 18px auto; }
+.gallery-masonry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: 12px;
+}
+.gal-item {
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+}
+.gal-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gal-item:nth-child(5) { grid-column: span 2; }
+.gal-img {
+  width: 100%; height: 100%;
+  min-height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+.gal-item:nth-child(1) .gal-img { min-height: 400px; }
+.gal-item:nth-child(5) .gal-img { min-height: 220px; }
+.gal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(92,15,15,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-size: 1.6rem;
+  color: #fff;
+}
+.gal-item:hover .gal-img { transform: scale(1.08); }
+.gal-item:hover .gal-overlay { opacity: 1; }
+
+@media(max-width:700px){
+  .gallery-masonry { grid-template-columns: repeat(2,1fr); }
+  .gal-item:nth-child(1), .gal-item:nth-child(5) { grid-column: span 2; }
+}
+
+/* ══════════════════ TESTIMONIALS ══════════════════ */
+#testimonials {
+  padding: 100px 0;
+  background: linear-gradient(135deg, var(--red-dark) 0%, var(--charcoal) 100%);
+  position: relative;
+  overflow: hidden;
+}
+#testimonials::before {
+  content: '"';
+  position: absolute;
+  top: -40px; left: 5%;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30rem;
+  color: rgba(255,255,255,0.03);
+  line-height: 1;
+  pointer-events: none;
+}
+.testi-header { text-align: center; margin-bottom: 60px; }
+.testi-header .section-title { color: #fff; }
+.testi-header .divider { margin: 18px auto; }
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+.testi-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 36px 32px;
+  transition: all 0.35s ease;
+  position: relative;
+}
+.testi-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+.stars { color: var(--gold-light); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 18px; }
+.testi-card p { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.8; font-weight: 300; font-style: italic; margin-bottom: 24px; }
+.testi-author { display: flex; align-items: center; gap: 14px; }
+.testi-avatar {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(184,150,46,0.4);
+}
+.testi-author-name { font-weight: 600; color: #fff; font-size: 0.9rem; }
+.testi-author-title { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+@media(max-width:860px){ .testi-grid { grid-template-columns: 1fr; } }
+@media(min-width:561px) and (max-width:860px){ .testi-grid { grid-template-columns: 1fr 1fr; } }
+
+/* ══════════════════ RESERVATION ══════════════════ */
+#reservation {
+  padding: 100px 0;
+  background: var(--cream);
+  position: relative;
+}
+.reservation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: start;
+}
+.reservation-info h2 { font-size: 2.6rem; color: var(--charcoal); margin-bottom: 14px; }
+.reservation-info .section-sub { max-width: 100%; }
+.res-info-items { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+.res-info-item { display: flex; align-items: flex-start; gap: 16px; }
+.res-info-icon {
+  width: 44px; height: 44px;
+  background: var(--red);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  color: #fff;
+}
+.res-info-item h4 { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+.res-info-item p { font-size: 0.95rem; color: var(--charcoal); }
+.form-card {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 48px 44px;
+  box-shadow: var(--shadow-lg);
+}
+.form-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+  color: var(--charcoal);
+}
+.form-card .subtitle { font-size: 0.88rem; color: var(--text-light); margin-bottom: 32px; font-weight: 300; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--cream);
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 4px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.92rem;
+  color: var(--text);
+  transition: border-color 0.25s ease;
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--red);
+  background: #fff;
+}
+.form-group textarea { resize: none; height: 90px; }
+.form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B5B45' fill='none' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+
+@media(max-width:860px){
+  .reservation-grid { grid-template-columns: 1fr; gap: 50px; }
+  .form-card { padding: 32px 24px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════ CONTACT ══════════════════ */
+#contact {
+  padding: 100px 0;
+  background: var(--white);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 64px;
+}
+.contact-info h2 { font-size: 2.6rem; color: var(--charcoal); margin-bottom: 14px; }
+.contact-info .section-sub { max-width: 100%; margin-bottom: 36px; }
+.contact-items { display: flex; flex-direction: column; gap: 22px; }
+.contact-item { display: flex; align-items: flex-start; gap: 16px; }
+.contact-icon {
+  width: 48px; height: 48px;
+  background: var(--cream);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  border: 1.5px solid var(--cream-dark);
+}
+.contact-item h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.contact-item p, .contact-item a { font-size: 0.95rem; color: var(--text); line-height: 1.6; transition: color 0.2s; }
+.contact-item a:hover { color: var(--red); }
+.social-links { display: flex; gap: 12px; margin-top: 32px; }
+.social-btn {
+  width: 44px; height: 44px;
+  background: var(--cream);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  border: 1.5px solid var(--cream-dark);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+}
+.social-btn:hover { background: var(--red); border-color: var(--red); color: #fff; transform: translateY(-3px); }
+.map-embed {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  height: 100%;
+  min-height: 420px;
+}
+.map-embed iframe { width: 100%; height: 100%; min-height: 420px; border: none; display: block; }
+
+@media(max-width:820px){
+  .contact-grid { grid-template-columns: 1fr; }
+  .map-embed { min-height: 300px; }
+}
+
+/* ══════════════════ HOURS BANNER ══════════════════ */
+.hours-banner {
+  background: var(--charcoal);
+  padding: 56px 0;
+}
+.hours-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.hours-item {}
+.hours-day { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.hours-time { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #fff; }
+.hours-divider { width: 1px; height: 60px; background: rgba(255,255,255,0.12); }
+@media(max-width:600px){ .hours-divider { display: none; } }
+
+/* ══════════════════ FOOTER ══════════════════ */
+footer {
+  background: #110C07;
+  color: rgba(255,255,255,0.65);
+  padding: 72px 0 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-brand .nav-logo { margin-bottom: 18px; }
+.footer-brand p { font-size: 0.88rem; line-height: 1.75; font-weight: 300; max-width: 280px; }
+.footer-col h4 {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 0.9rem; color: rgba(255,255,255,0.55); transition: color 0.2s; }
+.footer-links a:hover { color: #fff; }
+.footer-contact-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.footer-contact-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; }
+.footer-contact-list li span:first-child { font-size: 0.9rem; margin-top: 1px; flex-shrink: 0; }
+.footer-contact-list a { color: rgba(255,255,255,0.55); transition: color 0.2s; }
+.footer-contact-list a:hover { color: #fff; }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+  font-size: 0.82rem;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-bottom a { color: var(--gold); }
+
+@media(max-width:900px){ .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:560px){ .footer-grid { grid-template-columns: 1fr; } }
+
+/* ══════════════════ FLOATING BUTTONS ══════════════════ */
+.float-btns {
+  position: fixed;
+  bottom: 28px; right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 900;
+}
+.float-btn {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+}
+.float-btn:hover { transform: scale(1.1); }
+.float-wa { background: #25D366; color: #fff; }
+.float-call { background: var(--red); color: #fff; }
+.float-top { background: var(--charcoal); color: #fff; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.float-top.show { opacity: 1; pointer-events: all; }
+
+/* ══════════════════ SECTION PADDING HELPERS ══════════════════ */
+section { position: relative; }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="logo-icon"><img src="logo-phill.jpg" alt="Logo"></div>
+        <span>Red Tomato Restofarm</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#intro">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#reservation" class="btn btn-primary nav-reserve">Reserve</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="container">
+    <div class="hero-content fade-up">
+      <div class="hero-badge">Modern Italian Restaurant · Roxas, Oriental Mindoro</div>
+      <h1 class="hero-title">Authentic Italian<br><em>Flavors</em> in the<br>Heart of Roxas</h1>
+      <p class="hero-sub">Farm-fresh ingredients. Time-honored recipes. A dining experience that brings the warmth of Italy to the shores of Oriental Mindoro.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">View Menu</a>
+        <a href="#reservation" class="btn btn-outline">Reserve a Table</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Authentic Italian Cuisine</span>
+    <span>Farm-to-Table Freshness</span>
+    <span>Handcrafted Pasta</span>
+    <span>Wood-Fired Pizza</span>
+    <span>Roxas, Oriental Mindoro</span>
+    <span>Authentic Italian Cuisine</span>
+    <span>Farm-to-Table Freshness</span>
+    <span>Handcrafted Pasta</span>
+    <span>Wood-Fired Pizza</span>
+    <span>Roxas, Oriental Mindoro</span>
+  </div>
+</div>
+
+<!-- ── INTRO ── -->
+<section id="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-img-wrap fade-up">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Red Tomato Resto Farm Interior" class="intro-img-main">
+        <img src="https://images.unsplash.com/photo-1498579150354-977475b7ea0b?w=400&q=80" alt="Fresh Pasta" class="intro-img-accent">
+        <div class="intro-badge-float">
+          <span class="num">5+</span>
+          <span class="lbl">Years of<br>Excellence</span>
+        </div>
+      </div>
+      <div class="intro-text fade-up">
+        <span class="section-label">Welcome to Red Tomato</span>
+        <h2 class="section-title">Where Every Dish Tells a Story</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Nestled in the heart of Roxas, Oriental Mindoro, Red Tomato Resto Farm is more than a restaurant — it's a celebration of Italian culinary tradition rooted in farm-fresh local bounty. We bring the authentic tastes of Italy to your table, crafted with ingredients harvested just miles away.</p>
+        <p class="section-sub" style="margin-top:16px">From our slow-cooked ragù to our hand-stretched pizzas, every plate is an invitation to slow down, savor, and connect.</p>
+        <a href="#about" class="btn btn-primary" style="margin-top:32px">Our Story</a>
+        <div class="intro-stats">
+          <div class="stat-item fade-up">
+            <span class="stat-num">200+</span>
+            <span class="stat-lbl">Happy Guests Daily</span>
+          </div>
+          <div class="stat-item fade-up">
+            <span class="stat-num">30+</span>
+            <span class="stat-lbl">Menu Items</span>
+          </div>
+          <div class="stat-item fade-up">
+            <span class="stat-num">100%</span>
+            <span class="stat-lbl">Fresh Ingredients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY CHOOSE US ── -->
+<section id="why">
+  <div class="container why-inner">
+    <div class="why-header fade-up">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title">The Red Tomato Difference</h2>
+      <div class="divider" style="margin:18px auto 20px"></div>
+      <p class="section-sub">We believe great food begins long before it reaches your plate.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon">🌿</div>
+        <h3>Farm-Fresh Ingredients</h3>
+        <p>We source directly from local farms in Oriental Mindoro, ensuring every ingredient arrives at its peak freshness — bursting with natural flavor and nutritional goodness.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">👨‍🍳</div>
+        <h3>Authentic Recipes</h3>
+        <p>Our chefs honor generations of Italian culinary tradition. From handmade pasta dough to slow-simmered sauces, every technique is practiced with care and passion.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🏡</div>
+        <h3>Cozy Farm Ambiance</h3>
+        <p>Dine surrounded by lush greenery and warm rustic interiors. Our farm setting creates an atmosphere that's intimate, relaxing, and perfect for every occasion.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🍷</div>
+        <h3>Curated Beverage Selection</h3>
+        <p>Pair your meal with our selection of wines, artisanal drinks, and Italian-inspired beverages — chosen to complement every dish on our menu.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">💚</div>
+        <h3>Sustainable Practices</h3>
+        <p>From composting kitchen scraps to minimizing food waste, we're committed to a dining experience that's as kind to the planet as it is delicious.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">⭐</div>
+        <h3>Exceptional Service</h3>
+        <p>Our team treats every guest like family. From your reservation to your final espresso, we ensure every detail of your visit exceeds expectations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURED DISHES ── -->
+<section id="featured">
+  <div class="container">
+    <div class="featured-header fade-up">
+      <span class="section-label">Chef's Selections</span>
+      <h2 class="section-title">Featured Dishes</h2>
+      <div class="divider"></div>
+      <p class="section-sub" style="margin:0 auto">Hand-picked favorites from our kitchen — dishes that define the Red Tomato experience.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card fade-up">
+        <div style="overflow:hidden">
+          <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80" alt="Tagliatelle al Ragù" class="menu-card-img">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-tag">Pasta</span>
+          <h3>Tagliatelle al Ragù</h3>
+          <p>Silky handmade egg pasta with a 6-hour slow-cooked Bolognese sauce, topped with aged Parmigiano Reggiano.</p>
+          <div class="menu-card-foot">
+            <span class="menu-price">₱380 <span>/ serving</span></span>
+            <button class="menu-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <div style="overflow:hidden">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Margherita Classica" class="menu-card-img">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-tag">Pizza</span>
+          <h3>Margherita Classica</h3>
+          <p>San Marzano tomato sauce, fresh mozzarella di bufala, basil, and a drizzle of extra-virgin olive oil on our signature dough.</p>
+          <div class="menu-card-foot">
+            <span class="menu-price">₱340 <span>/ pizza</span></span>
+            <button class="menu-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <div style="overflow:hidden">
+          <img src="Branzino-al-Forno.jpg" alt="Grilled Sea Bass" class="menu-card-img">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-tag">Main Course</span>
+          <h3>Branzino al Forno</h3>
+          <p>Oven-roasted sea bass with lemon-herb crust, capers, cherry tomatoes, and a white wine reduction.</p>
+          <div class="menu-card-foot">
+            <span class="menu-price">₱520 <span>/ serving</span></span>
+            <button class="menu-order">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="featured-cta fade-up">
+      <a href="#menu" class="btn btn-primary">Explore Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-imgs fade-up">
+        <span class="about-leaf">🌿</span>
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="About Red Tomato" class="about-img1">
+        <img src="https://images.unsplash.com/photo-1506354666786-959d6d497f1a?w=500&q=80" alt="Fresh Garden Produce" class="about-img2">
+      </div>
+      <div class="about-text fade-up">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Born from a Love of Land & Food</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Red Tomato Resto Farm grew from a simple dream: to create a place in Roxas where people could enjoy genuinely good Italian food — the kind rooted in seasonal rhythms, honest ingredients, and the pleasure of sharing a table.</p>
+        <p class="section-sub" style="margin-top:14px">We started with a small garden and a passionate kitchen. Today, our farm supplies much of the produce that graces your plate — tomatoes, herbs, vegetables — tended with the same care we bring to every recipe.</p>
+        <div class="about-values">
+          <div class="about-val">
+            <div class="val-icon">🌱</div>
+            <div>
+              <h4>Farm-to-Table Philosophy</h4>
+              <p>We grow, harvest, and cook — keeping the journey from soil to table as short as possible for maximum freshness and flavor.</p>
+            </div>
+          </div>
+          <div class="about-val">
+            <div class="val-icon">🇮🇹</div>
+            <div>
+              <h4>Authentic Italian Techniques</h4>
+              <p>Our kitchen follows traditional Italian methods — slow cooking, hand-rolling, proper seasoning — honoring the soul of the cuisine.</p>
+            </div>
+          </div>
+          <div class="about-val">
+            <div class="val-icon">🤝</div>
+            <div>
+              <h4>Community Roots</h4>
+              <p>We partner with local farmers and suppliers across Oriental Mindoro, supporting the community that has embraced us.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FULL MENU ── -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-section-header fade-up">
+      <span class="section-label">Our Menu</span>
+      <h2 class="section-title">A Taste of Italy</h2>
+      <div class="divider"></div>
+      <p class="section-sub" style="margin:0 auto">Fresh, seasonal, and crafted with love. Every dish is made to order.</p>
+    </div>
+
+    <!-- Appetizers -->
+    <div class="menu-category fade-up">
+      <div class="category-title-wrap">
+        <div class="cat-icon">🥗</div>
+        <h3 class="cat-title">Appetizers</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Bruschetta al Pomodoro</h4>
+            <p>Toasted ciabatta, vine tomatoes, garlic, basil, cold-pressed olive oil</p>
+          </div>
+          <span class="menu-item-price">₱180</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Antipasto Misto</h4>
+            <p>Charcuterie board with prosciutto, olives, fresh mozzarella, grilled vegetables</p>
+          </div>
+          <span class="menu-item-price">₱360</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Zuppa di Pomodoro</h4>
+            <p>Farm tomato soup with fresh basil cream and crusty bread</p>
+          </div>
+          <span class="menu-item-price">₱220</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Caprese Fresco</h4>
+            <p>Buffalo mozzarella, heirloom tomatoes, basil oil, aged balsamic reduction</p>
+          </div>
+          <span class="menu-item-price">₱280</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Arancini di Riso</h4>
+            <p>Crispy risotto balls stuffed with mozzarella, served with marinara dip</p>
+          </div>
+          <span class="menu-item-price">₱240</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Insalata Verde</h4>
+            <p>Garden greens, cherry tomatoes, olives, croutons, Italian vinaigrette</p>
+          </div>
+          <span class="menu-item-price">₱195</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pasta -->
+    <div class="menu-category fade-up">
+      <div class="category-title-wrap">
+        <div class="cat-icon">🍝</div>
+        <h3 class="cat-title">Pasta</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Spaghetti Carbonara</h4>
+            <p>Egg yolk, guanciale, Pecorino Romano, black pepper — the Roman classic</p>
+          </div>
+          <span class="menu-item-price">₱340</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Tagliatelle al Ragù</h4>
+            <p>Handmade egg pasta, 6-hour Bolognese, Parmigiano Reggiano</p>
+          </div>
+          <span class="menu-item-price">₱380</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Penne all'Arrabbiata</h4>
+            <p>San Marzano tomatoes, garlic, chili flakes, fresh parsley</p>
+          </div>
+          <span class="menu-item-price">₱295</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Linguine alle Vongole</h4>
+            <p>Fresh clams, white wine, garlic, parsley, extra-virgin olive oil</p>
+          </div>
+          <span class="menu-item-price">₱420</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Rigatoni al Forno</h4>
+            <p>Oven-baked rigatoni, minced beef, béchamel, mozzarella crust</p>
+          </div>
+          <span class="menu-item-price">₱360</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Gnocchi al Pesto</h4>
+            <p>Potato gnocchi, basil pesto, cherry tomatoes, pine nuts, shaved Parmesan</p>
+          </div>
+          <span class="menu-item-price">₱320</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pizza -->
+    <div class="menu-category fade-up">
+      <div class="category-title-wrap">
+        <div class="cat-icon">🍕</div>
+        <h3 class="cat-title">Pizza</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Margherita Classica</h4>
+            <p>San Marzano, mozzarella di bufala, fresh basil, extra-virgin olive oil</p>
+          </div>
+          <span class="menu-item-price">₱340</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Quattro Formaggi</h4>
+            <p>Mozzarella, Gorgonzola, Fontina, Parmigiano — a cheese lover's dream</p>
+          </div>
+          <span class="menu-item-price">₱390</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Diavola</h4>
+            <p>Spicy salami, chili, mozzarella, tomato sauce, honey drizzle</p>
+          </div>
+          <span class="menu-item-price">₱370</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Prosciutto e Funghi</h4>
+            <p>Prosciutto crudo, wild mushrooms, mozzarella, truffle oil</p>
+          </div>
+          <span class="menu-item-price">₱420</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Pizza Verdure</h4>
+            <p>Grilled zucchini, eggplant, bell peppers, goat cheese, arugula</p>
+          </div>
+          <span class="menu-item-price">₱355</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Pizza Red Tomato Special</h4>
+            <p>Our signature: farm tomatoes, basil pesto, caramelized onions, mozzarella, olives</p>
+          </div>
+          <span class="menu-item-price">₱400</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Course -->
+    <div class="menu-category fade-up">
+      <div class="category-title-wrap">
+        <div class="cat-icon">🥩</div>
+        <h3 class="cat-title">Main Course</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Branzino al Forno</h4>
+            <p>Oven-roasted sea bass, lemon-herb crust, capers, white wine reduction</p>
+          </div>
+          <span class="menu-item-price">₱520</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Pollo alla Cacciatora</h4>
+            <p>Hunter's chicken braised in tomato, olives, capers, rosemary</p>
+          </div>
+          <span class="menu-item-price">₱480</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Bistecca Fiorentina</h4>
+            <p>Grilled T-bone steak, rosemary salt, lemon, cannellini beans</p>
+          </div>
+          <span class="menu-item-price">₱680</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <h4>Risotto ai Frutti di Mare</h4>
+            <p>Creamy Arborio rice with prawns, squid, mussels, white wine, saffron</p>
+          </div>
+          <span class="menu-item-price">₱560</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desserts & Beverages -->
+    <div class="menu-category fade-up">
+      <div class="category-title-wrap">
+        <div class="cat-icon">🍮</div>
+        <h3 class="cat-title">Desserts</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-info"><h4>Tiramisù Classico</h4><p>Mascarpone, ladyfingers, espresso, cocoa — the timeless Italian classic</p></div>
+          <span class="menu-item-price">₱220</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info"><h4>Panna Cotta alla Vaniglia</h4><p>Vanilla panna cotta with berry coulis and fresh mint</p></div>
+          <span class="menu-item-price">₱195</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info"><h4>Cannoli Siciliani</h4><p>Crispy pastry shells filled with sweet ricotta and chocolate chips</p></div>
+          <span class="menu-item-price">₱210</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info"><h4>Gelato Artigianale</h4><p>Two scoops of house-made gelato — seasonal flavors daily</p></div>
+          <span class="menu-item-price">₱175</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-category fade-up">
+      <div class="category-title-wrap">
+        <div class="cat-icon">🥤</div>
+        <h3 class="cat-title">Beverages</h3>
+        <div class="cat-line"></div>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-info"><h4>Espresso / Doppio</h4><p>Rich Italian espresso — single or double shot</p></div>
+          <span class="menu-item-price">₱90 / ₱120</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info"><h4>Limonata Fresca</h4><p>House-made lemonade with fresh mint and sparkling water</p></div>
+          <span class="menu-item-price">₱120</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info"><h4>Sangria Rosso</h4><p>Red wine sangria with seasonal fruits, orange juice, brandy</p></div>
+          <span class="menu-item-price">₱195</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-info"><h4>Acqua Frizzante / Naturale</h4><p>Still or sparkling house mineral water</p></div>
+          <span class="menu-item-price">₱80</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header fade-up">
+      <span class="section-label">Gallery</span>
+      <h2 class="section-title">A Feast for the Eyes</h2>
+      <div class="divider"></div>
+      <p class="section-sub" style="margin:0 auto">Step into Red Tomato — from our lush farm setting to every beautifully plated dish.</p>
+    </div>
+    <div class="gallery-masonry fade-up">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Restaurant Ambiance" class="gal-img">
+        <div class="gal-overlay">🔍</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80" alt="Pasta Dish" class="gal-img">
+        <div class="gal-overlay">🔍</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Pizza" class="gal-img">
+        <div class="gal-overlay">🔍</div>
+      </div>
+      <div class="gal-item">
+        <img src="Branzino-al-Forno.jpg" alt="Sea Bass" class="gal-img">
+        <div class="gal-overlay">🔍</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1498579150354-977475b7ea0b?w=900&q=80" alt="Fresh Pasta Making" class="gal-img">
+        <div class="gal-overlay">🔍</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Tiramisu" class="gal-img">
+        <div class="gal-overlay">🔍</div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Dining Room" class="gal-img">
+        <div class="gal-overlay">🔍</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-header fade-up">
+      <span class="section-label">What Guests Say</span>
+      <h2 class="section-title">Stories from Our Table</h2>
+      <div class="divider" style="margin:18px auto"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>"The pasta at Red Tomato is unlike anything I've tasted outside of Italy. You can taste the freshness in every bite. This place is an absolute gem in Roxas!"</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Maria Santos" class="testi-avatar">
+          <div>
+            <div class="testi-author-name">Maria Santos</div>
+            <div class="testi-author-title">Roxas, Oriental Mindoro</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>"The farm-to-table concept here is real — you can taste it! The carbonara was perfectly balanced and the Tiramisu was the best I've had in the Philippines. Will be back!"</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Carlo Reyes" class="testi-avatar">
+          <div>
+            <div class="testi-author-name">Carlo Reyes</div>
+            <div class="testi-author-title">Manila</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>"Perfect place for a family dinner. The ambiance is warm and relaxed, the staff is genuinely welcoming, and the pizza is wood-fired perfection. Highly recommend!"</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Ana Florendo" class="testi-avatar">
+          <div>
+            <div class="testi-author-name">Ana Florendo</div>
+            <div class="testi-author-title">Calapan City</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESERVATION ── -->
+<section id="reservation">
+  <div class="container">
+    <div class="reservation-grid">
+      <div class="reservation-info fade-up">
+        <span class="section-label">Book a Table</span>
+        <h2>Reserve Your<br><em style="font-style:italic; color:var(--red)">Perfect Evening</em></h2>
+        <div class="divider"></div>
+        <p class="section-sub">Secure your seat at Red Tomato Resto Farm and let us prepare an unforgettable Italian dining experience just for you.</p>
+        <div class="res-info-items">
+          <div class="res-info-item">
+            <div class="res-info-icon">📍</div>
+            <div>
+              <h4>Location</h4>
+              <p>25 Leuterio St, Paclasan, Roxas, Oriental Mindoro</p>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <div class="res-info-icon">📞</div>
+            <div>
+              <h4>Phone / WhatsApp</h4>
+              <p><a href="tel:+639270693587" style="color:var(--charcoal)">+63 927 069 3587</a></p>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <div class="res-info-icon">🕐</div>
+            <div>
+              <h4>Opening Hours</h4>
+              <p>Tuesday – Sunday: 11:00 AM – 10:00 PM<br>Monday: Closed</p>
+            </div>
+          </div>
+          <div class="res-info-item">
+            <div class="res-info-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:redtomatorestofarmph@gmail.com" style="color:var(--charcoal)">redtomatorestofarmph@gmail.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card fade-up">
+        <h3>Make a Reservation</h3>
+        <p class="subtitle">Fill out the form below and we'll confirm your booking shortly.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Juan">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="dela Cruz">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+63 9XX XXX XXXX">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="juan@email.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select>
+              <option value="">Select time</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>5:00 PM</option>
+              <option>6:00 PM</option>
+              <option>7:00 PM</option>
+              <option>8:00 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select>
+            <option value="">Select guests</option>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5 Guests</option>
+            <option>6 Guests</option>
+            <option>7–10 Guests (Group)</option>
+            <option>10+ Guests (Event)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea placeholder="Dietary requirements, occasion, seating preference..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center" onclick="handleReservation()">Confirm Reservation →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info fade-up">
+        <span class="section-label">Get in Touch</span>
+        <h2>We'd Love to<br>Hear from You</h2>
+        <div class="divider"></div>
+        <p class="section-sub">Whether it's a question about our menu, a private event inquiry, or feedback — reach out and we'll get back to you promptly.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>25 Leuterio Street, Paclasan<br>Roxas, Oriental Mindoro, Philippines</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <a href="tel:+639270693587">+63 927 069 3587</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:redtomatorestofarmph@gmail.com">redtomatorestofarmph@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">👍</div>
+            <div>
+              <h4>Facebook</h4>
+              <a href="https://www.facebook.com/RDTMT/" target="_blank" rel="noopener">facebook.com/RDTMT</a>
+            </div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.facebook.com/RDTMT/" target="_blank" class="social-btn" title="Facebook" rel="noopener">f</a>
+          <a href="https://wa.me/639270693587" target="_blank" class="social-btn" title="WhatsApp" rel="noopener">💬</a>
+          <a href="tel:+639270693587" class="social-btn" title="Call Us">📞</a>
+        </div>
+      </div>
+      <div class="map-embed fade-up">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3876.5!2d121.52!3d12.58!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sRoxas%2C+Oriental+Mindoro!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph"
+          width="100%" height="100%"
+          style="border:0; min-height:440px; border-radius:8px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Red Tomato Resto Farm Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOURS BANNER ── -->
+<div class="hours-banner">
+  <div class="container">
+    <div class="hours-inner">
+      <div class="hours-item fade-up">
+        <div class="hours-day">Tuesday – Friday</div>
+        <div class="hours-time">11:00 AM – 10:00 PM</div>
+      </div>
+      <div class="hours-divider"></div>
+      <div class="hours-item fade-up">
+        <div class="hours-day">Saturday – Sunday</div>
+        <div class="hours-time">10:00 AM – 10:30 PM</div>
+      </div>
+      <div class="hours-divider"></div>
+      <div class="hours-item fade-up">
+        <div class="hours-day">Monday</div>
+        <div class="hours-time">Closed</div>
+      </div>
+      <div class="hours-divider"></div>
+      <div class="hours-item fade-up">
+        <div class="hours-day">Reservations</div>
+        <div class="hours-time" style="font-size:1.1rem">+63 927 069 3587</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo" style="display:inline-flex">
+          <div class="logo-icon">🍅</div>
+          <span>Red Tomato Resto Farm</span>
+        </a>
+        <p>Authentic Italian flavors rooted in the freshness of Oriental Mindoro. A farm-to-table dining experience crafted with love, tradition, and the finest local ingredients.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul class="footer-links">
+          <li><a href="#intro">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reservation">Reserve</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Menu Highlights</h4>
+        <ul class="footer-links">
+          <li><a href="#menu">Appetizers</a></li>
+          <li><a href="#menu">Pasta</a></li>
+          <li><a href="#menu">Pizza</a></li>
+          <li><a href="#menu">Main Course</a></li>
+          <li><a href="#menu">Desserts</a></li>
+          <li><a href="#menu">Beverages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact-list">
+          <li><span>📍</span><span>25 Leuterio St, Paclasan, Roxas, Oriental Mindoro</span></li>
+          <li><span>📞</span><a href="tel:+639270693587">+63 927 069 3587</a></li>
+          <li><span>✉️</span><a href="mailto:redtomatorestofarmph@gmail.com">redtomatorestofarmph@gmail.com</a></li>
+          <li><span>👍</span><a href="https://www.facebook.com/RDTMT/" target="_blank" rel="noopener">facebook.com/RDTMT</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Red Tomato Resto Farm. All rights reserved.</span>
+      <span>Made with ❤️ in Roxas, Oriental Mindoro</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── FLOATING BUTTONS ── -->
+<div class="float-btns">
+  <a href="https://wa.me/639270693587?text=Hello! I'd like to make a reservation at Red Tomato Resto Farm." class="float-btn float-wa" title="Chat on WhatsApp" target="_blank" rel="noopener">💬</a>
+  <a href="tel:+639270693587" class="float-btn float-call" title="Call Us">📞</a>
+  <button class="float-btn float-top" id="scrollTop" title="Back to Top" onclick="scrollToTop()">↑</button>
+</div>
+
+<!-- ── SUCCESS TOAST ── -->
+<div id="toast" style="display:none; position:fixed; bottom:32px; left:50%; transform:translateX(-50%); background:var(--olive); color:#fff; padding:16px 32px; border-radius:4px; font-size:0.9rem; font-weight:500; z-index:9999; box-shadow:0 8px 28px rgba(0,0,0,0.25); letter-spacing:0.05em;">
+  ✅ Reservation request sent! We'll confirm shortly.
+</div>
+
+<script>
+// ── NAV SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// ── MOBILE NAV
+function toggleNav() {
+  const links = document.getElementById('navLinks');
+  const ham = document.getElementById('hamburger');
+  links.classList.toggle('open');
+  ham.classList.toggle('open');
+}
+document.querySelectorAll('#navLinks a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  });
+});
+
+// ── SCROLL TO TOP
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+// ── FADE IN ON SCROLL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ── RESERVATION SUBMIT
+function handleReservation() {
+  const toast = document.getElementById('toast');
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 4000);
+}
+
+// ── MENU TABS (featured section placeholder)
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
